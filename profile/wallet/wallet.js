@@ -97,8 +97,8 @@ function swapper(x){
         $('#withdraw_coinname').text('Bitcoin BTC');
         $("#withdraw_img").attr("src", "../../assets/img/coins/BTC.png");
         
-        $('.generalBalance .gbFigure').text(btcUserBalance + ' BTC');
-        $('.withdraw_section .gbFigure').text(btcUserBalance + ' BTC');
+        $('.generalBalance .gbFigure').text(btcUserBalance.toFixed(8) + ' BTC');
+        $('.withdraw_section .gbFigure').text(btcUserBalance.toFixed(8) + ' BTC');
         $('#which_coin').text('BTC');
         $("#currencySelect option:eq(1)").val("BTC").text("BTC");
         
@@ -113,8 +113,8 @@ function swapper(x){
         $('#withdraw_coinname').text('Ethereum ETH');
         $("#withdraw_img").attr("src", "../../assets/img/coins/ETH.png");
 
-        $('.generalBalance .gbFigure').text(ethUserBalance + ' ETH');
-        $('.withdraw_section .gbFigure').text(ethUserBalance + ' ETH');
+        $('.generalBalance .gbFigure').text(ethUserBalance.toFixed(8) + ' ETH');
+        $('.withdraw_section .gbFigure').text(ethUserBalance.toFixed(8) + ' ETH');
 
         $('#which_coin').text('ETH');
         $("#currencySelect option:eq(1)").val("ETH").text("ETH");
@@ -132,8 +132,8 @@ function swapper(x){
         $('#withdraw_coinname').text('Tether USDT');
         $("#withdraw_img").attr("src", "../../assets/img/coins/USDT.png");
 
-        $('.generalBalance .gbFigure').text(usdtUserBalance + ' USDT');
-        $('.withdraw_section .gbFigure').text(usdtUserBalance + ' USDT');
+        $('.generalBalance .gbFigure').text(usdtUserBalance.toFixed(8) + ' USDT');
+        $('.withdraw_section .gbFigure').text(usdtUserBalance.toFixed(8) + ' USDT');
 
         $('#which_coin').text('USDT');
         $("#currencySelect option:eq(1)").val("USDT").text("USDT");
@@ -150,8 +150,8 @@ function swapper(x){
         $('#withdraw_coinname').text('USDCoin USDC');
         $("#withdraw_img").attr("src", "../../assets/img/coins/USDC.png");
 
-        $('.generalBalance .gbFigure').text(usdcUserBalance + ' USDC');
-        $('.withdraw_section .gbFigure').text(usdcUserBalance + ' USDC');
+        $('.generalBalance .gbFigure').text(usdcUserBalance.toFixed(8) + ' USDC');
+        $('.withdraw_section .gbFigure').text(usdcUserBalance.toFixed(8) + ' USDC');
 
         $('#which_coin').text('USDC');
         $("#currencySelect option:eq(1)").val("USDC").text("USDC");
@@ -168,8 +168,8 @@ function swapper(x){
         $('#withdraw_coinname').text('Tron TRX');
         $("#withdraw_img").attr("src", "../../assets/img/coins/TRX.png");
 
-        $('.generalBalance .gbFigure').text(trxUserBalance + ' TRX');
-        $('.withdraw_section .gbFigure').text(trxUserBalance + ' TRX');
+        $('.generalBalance .gbFigure').text(trxUserBalance.toFixed(8) + ' TRX');
+        $('.withdraw_section .gbFigure').text(trxUserBalance.toFixed(8) + ' TRX');
 
         $('#which_coin').text('TRX');
         $("#currencySelect option:eq(1)").val("TRX").text("TRX");
@@ -186,8 +186,8 @@ function swapper(x){
         $('#withdraw_coinname').text('Toncoin TON');
         $("#withdraw_img").attr("src", "../../assets/img/coins/TON.png");
 
-        $('.generalBalance .gbFigure').text(tonUserBalance + ' TON');
-        $('.withdraw_section .gbFigure').text(tonUserBalance + ' TON');
+        $('.generalBalance .gbFigure').text(tonUserBalance.toFixed(8) + ' TON');
+        $('.withdraw_section .gbFigure').text(tonUserBalance.toFixed(8) + ' TON');
 
         $('#which_coin').text('TON');
         $("#currencySelect option:eq(1)").val("TON").text("TON");
@@ -204,8 +204,8 @@ function swapper(x){
         $('#withdraw_coinname').text('BNB BEP-20 BNB');
         $("#withdraw_img").attr("src", "../../assets/img/coins/BNB.png");
 
-        $('.generalBalance .gbFigure').text(bnbUserBalance + ' BNB');
-        $('.withdraw_section .gbFigure').text(bnbUserBalance + ' BNB');
+        $('.generalBalance .gbFigure').text(bnbUserBalance.toFixed(8) + ' BNB');
+        $('.withdraw_section .gbFigure').text(bnbUserBalance.toFixed(8) + ' BNB');
 
         $('#which_coin').text('BNB');
         $("#currencySelect option:eq(1)").val("BNB").text("BNB");
@@ -222,8 +222,8 @@ function swapper(x){
         $('#withdraw_coinname').text('Ripple XRP');
         $("#withdraw_img").attr("src", "../../assets/img/coins/XRP.png");
 
-        $('.generalBalance .gbFigure').text(xrpUserBalance + ' XRP');
-        $('.withdraw_section .gbFigure').text(xrpUserBalance + ' XRP');
+        $('.generalBalance .gbFigure').text(xrpUserBalance.toFixed(8) + ' XRP');
+        $('.withdraw_section .gbFigure').text(xrpUserBalance.toFixed(8) + ' XRP');
 
         $('#which_coin').text('XRP');
         $("#currencySelect option:eq(1)").val("XRP").text("XRP");
@@ -240,8 +240,8 @@ function swapper(x){
         $('#withdraw_coinname').text('Solana SOL');
         $("#withdraw_img").attr("src", "../../assets/img/coins/SOL.png");
 
-        $('.generalBalance .gbFigure').text(solUserBalance + ' SOL');
-        $('.withdraw_section .gbFigure').text(solUserBalance + ' SOL');
+        $('.generalBalance .gbFigure').text(solUserBalance.toFixed(8) + ' SOL');
+        $('.withdraw_section .gbFigure').text(solUserBalance.toFixed(8) + ' SOL');
 
         $('#which_coin').text('SOL');
         $("#currencySelect option:eq(1)").val("SOL").text("SOL");
@@ -258,8 +258,8 @@ function swapper(x){
         $('#withdraw_coinname').text('Litecoin LTC');
         $("#withdraw_img").attr("src", "../../assets/img/coins/LTC.png");
 
-        $('.generalBalance .gbFigure').text(ltcUserBalance + ' LTC');
-        $('.withdraw_section .gbFigure').text(ltcUserBalance + ' LTC');
+        $('.generalBalance .gbFigure').text(ltcUserBalance.toFixed(8) + ' LTC');
+        $('.withdraw_section .gbFigure').text(ltcUserBalance.toFixed(8) + ' LTC');
 
         $('#which_coin').text('LTC');
         $("#currencySelect option:eq(1)").val("LTC").text("LTC");
@@ -276,8 +276,8 @@ function swapper(x){
         $('#withdraw_coinname').text('Dogecoin DOGE');
         $("#withdraw_img").attr("src", "../../assets/img/coins/DOGE.png");
 
-        $('.generalBalance .gbFigure').text(dogeUserBalance + ' DOGE');
-        $('.withdraw_section .gbFigure').text(dogeUserBalance + ' DOGE');
+        $('.generalBalance .gbFigure').text(dogeUserBalance.toFixed(8) + ' DOGE');
+        $('.withdraw_section .gbFigure').text(dogeUserBalance.toFixed(8) + ' DOGE');
 
         $('#which_coin').text('DOGE');
         $("#currencySelect option:eq(1)").val("DOGE").text("DOGE");
@@ -294,8 +294,8 @@ function swapper(x){
         $('#withdraw_coinname').text('Cardano ADA');
         $("#withdraw_img").attr("src", "../../assets/img/coins/ADA.png");
 
-        $('.generalBalance .gbFigure').text(adaUserBalance + ' ADA');
-        $('.withdraw_section .gbFigure').text(adaUserBalance + ' ADA');
+        $('.generalBalance .gbFigure').text(adaUserBalance.toFixed(8) + ' ADA');
+        $('.withdraw_section .gbFigure').text(adaUserBalance.toFixed(8) + ' ADA');
 
         $('#which_coin').text('ADA');
         $("#currencySelect option:eq(1)").val("ADA").text("ADA");
