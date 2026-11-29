@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="../../assets/css/loader.css">
     <link rel="stylesheet" href="wallet.css">
     <link rel="stylesheet" href="market.css">
+    <link rel="stylesheet" href="settings.css">
 
 
     <title>Buy & Sell Bitcoin, Ethereum | Cryptocurrency Exchange | Tonexbit</title>
@@ -263,6 +264,561 @@
 
 
 <!-- 2026 -->
+<!-- settings -->
+<div id="settingsOverlay" class="settings-overlay">
+  <div class="settings-panel">
+
+    <div class="settings-head">
+      <h2>Settings</h2>
+      <button id="settingsClose" class="settings-close" aria-label="Close">&times;</button>
+    </div>
+
+    <div class="settings-body">
+
+      <!-- Account / Profile -->
+      <div class="settings-section">
+        <p class="section-label">Account / Profile</p>
+        <div class="settings-item" data-action="profile">
+          <span>Profile details</span><span class="chev">&rsaquo;</span>
+        </div>
+        <div class="settings-item" data-action="changeEmail">
+          <span>Change email &amp; phone number</span><span class="chev">&rsaquo;</span>
+        </div>
+        <div class="settings-item" data-action="kyc">
+          <span>Verification / KYC status</span>
+          <span class="badge badge-pending" id="kycBadge">Pending</span>
+        </div>
+      </div>
+
+      <!-- Security -->
+      <div class="settings-section">
+        <p class="section-label">Security</p>
+        <div class="settings-item" data-action="changePassword">
+          <span>Change password</span><span class="chev">&rsaquo;</span>
+        </div>
+        <div class="settings-item" data-action="twoFactor">
+          <span>Two-factor authentication</span>
+          <span class="badge badge-off" id="twoFaBadge">Off</span>
+        </div>
+        <div class="settings-item" data-action="sessions">
+          <span>Active sessions &amp; devices</span><span class="chev">&rsaquo;</span>
+        </div>
+        <div class="settings-item" data-action="antiPhishing">
+          <span>Anti-phishing code</span><span class="chev">&rsaquo;</span>
+        </div>
+      </div>
+
+      <!-- Wallet / Financial -->
+      <div class="settings-section">
+        <p class="section-label">Wallet / Financial</p>
+        <div class="settings-item" data-action="paymentMethods">
+          <span>Linked payment methods</span><span class="chev">&rsaquo;</span>
+        </div>
+        <div class="settings-item" data-action="withdrawalLimits">
+          <span>Withdrawal limits</span><span class="chev">&rsaquo;</span>
+        </div>
+        <div class="settings-item" data-action="statements">
+          <span>Statements</span><span class="chev">&rsaquo;</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- end of settings -->
+ <!-- settings profile -->
+  <div id="profileView" class="subview">
+  <div class="subview-panel">
+
+    <div class="subview-head">
+      <button id="profileBack" class="subview-back" aria-label="Back">&lsaquo;</button>
+      <h2>Profile details</h2>
+      <span class="subview-spacer"></span>
+    </div>
+
+    <div class="subview-body">
+
+      <!-- avatar -->
+      <div class="profile-avatar-wrap">
+        <div class="profile-avatar" id="profileAvatar">
+          <svg viewBox="0 0 100 100" width="76" height="76">
+            <circle cx="50" cy="50" r="50" fill="#21262d"/>
+            <circle cx="50" cy="38" r="16" fill="#8b949e"/>
+            <path d="M22 82c0-15.5 12.5-26 28-26s28 10.5 28 26" fill="#8b949e"/>
+          </svg>
+        </div>
+        <p class="profile-name" id="profileNameLabel">—</p>
+        <p class="profile-sub" id="profileEmailLabel">—</p>
+      </div>
+
+      <!-- editable fields -->
+      <label class="pf-label" for="pfFullName">Full name</label>
+      <input type="text" id="pfFullName" class="pf-input" placeholder="Your name">
+
+      <label class="pf-label" for="pfUsername">Username</label>
+      <input type="text" id="pfUsername" class="pf-input" placeholder="username">
+
+      <label class="pf-label" for="pfEmail">Email</label>
+      <input type="email" id="pfEmail" class="pf-input" placeholder="you@example.com" disabled>
+
+      <label class="pf-label" for="pfPhone">Phone number</label>
+      <input type="tel" id="pfPhone" class="pf-input" placeholder="+1 555 000 0000">
+
+      <div class="pf-meta">
+        <span>Member since</span>
+        <span id="pfMemberSince">—</span>
+      </div>
+      <div class="pf-meta">
+        <span>User ID</span>
+        <span id="pfUserId" class="pf-mono">—</span>
+      </div>
+
+      <button id="profileSave" class="pf-save">Save changes</button>
+      <p id="profileStatus" class="pf-status"></p>
+
+    </div>
+  </div>
+</div>
+<!-- end of settings profile -->
+
+<!-- change email and phone number  -->
+ <div id="changeContactView" class="subview">
+  <div class="subview-panel">
+
+    <div class="subview-head">
+      <button id="contactBack" class="subview-back" aria-label="Back">&lsaquo;</button>
+      <h2>Email &amp; phone</h2>
+      <span class="subview-spacer"></span>
+    </div>
+
+    <div class="subview-body">
+
+      <!-- Email -->
+      <p class="cc-section-title">Email address</p>
+      <div class="cc-current">
+        <span>Current</span>
+        <span id="ccCurrentEmail" class="cc-current-val">—</span>
+      </div>
+
+      <label class="pf-label" for="ccNewEmail">New email</label>
+      <input type="email" id="ccNewEmail" class="pf-input" placeholder="new@example.com" autocomplete="off">
+
+      <label class="pf-label" for="ccEmailPass">Confirm with password</label>
+      <input type="password" id="ccEmailPass" class="pf-input" placeholder="Current password" autocomplete="off">
+
+      <button id="ccSaveEmail" class="pf-save">Update email</button>
+      <p id="ccEmailStatus" class="pf-status"></p>
+
+      <div class="cc-divider"></div>
+
+      <!-- Phone -->
+      <p class="cc-section-title">Phone number</p>
+      <div class="cc-current">
+        <span>Current</span>
+        <span id="ccCurrentPhone" class="cc-current-val">—</span>
+      </div>
+
+      <label class="pf-label" for="ccNewPhone">New phone number</label>
+      <input type="tel" id="ccNewPhone" class="pf-input" placeholder="+1 555 000 0000" autocomplete="off">
+
+      <button id="ccSavePhone" class="pf-save">Update phone</button>
+      <p id="ccPhoneStatus" class="pf-status"></p>
+
+    </div>
+  </div>
+</div>
+<!-- end of change email and phone number  -->
+
+<!-- kyc verification -->
+<div id="kycView" class="subview">
+  <div class="subview-panel">
+
+    <div class="subview-head">
+      <button id="kycBack" class="subview-back" aria-label="Back">&lsaquo;</button>
+      <h2>Verification / KYC</h2>
+      <span class="subview-spacer"></span>
+    </div>
+
+    <div class="subview-body">
+
+      <!-- status banner -->
+      <div id="kycBanner" class="kyc-banner kyc-none">
+        <span class="kyc-banner-icon">!</span>
+        <div>
+          <p class="kyc-banner-title" id="kycBannerTitle">Not verified</p>
+          <p class="kyc-banner-sub" id="kycBannerSub">Verify your identity to unlock withdrawals.</p>
+        </div>
+      </div>
+
+      <!-- required documents -->
+      <p class="kyc-step-label">Required documents</p>
+
+      <label class="kyc-upload" for="kycIdFront">
+        <div>
+          <p class="kyc-up-title">Government ID (front)</p>
+          <p class="kyc-up-sub" id="kycIdFrontName">Passport, driver's licence or national ID</p>
+        </div>
+        <span class="kyc-up-btn">Upload</span>
+        <input type="file" id="kycIdFront" accept="image/*" hidden>
+      </label>
+
+      <label class="kyc-upload" for="kycIdBack">
+        <div>
+          <p class="kyc-up-title">Government ID (back)</p>
+          <p class="kyc-up-sub" id="kycIdBackName">Back side of the same document</p>
+        </div>
+        <span class="kyc-up-btn">Upload</span>
+        <input type="file" id="kycIdBack" accept="image/*" hidden>
+      </label>
+
+      <label class="kyc-upload" for="kycSelfie">
+        <div>
+          <p class="kyc-up-title">Selfie</p>
+          <p class="kyc-up-sub" id="kycSelfieName">A clear photo of your face</p>
+        </div>
+        <span class="kyc-up-btn">Upload</span>
+        <input type="file" id="kycSelfie" accept="image/*" hidden>
+      </label>
+
+      <label class="kyc-upload" for="kycAddress">
+        <div>
+          <p class="kyc-up-title">Proof of address</p>
+          <p class="kyc-up-sub" id="kycAddressName">Utility bill or bank statement</p>
+        </div>
+        <span class="kyc-up-btn">Upload</span>
+        <input type="file" id="kycAddress" accept="image/*,application/pdf" hidden>
+      </label>
+
+      <button id="kycSubmit" class="pf-save">Submit for review</button>
+      <p id="kycStatus" class="pf-status"></p>
+
+    </div>
+  </div>
+</div>
+
+<!-- end of kyc verification  -->
+
+
+<!-- change password -->
+<div id="passwordView" class="subview">
+  <div class="subview-panel">
+
+    <div class="subview-head">
+      <button id="pwBack" class="subview-back" aria-label="Back">&lsaquo;</button>
+      <h2>Change password</h2>
+      <span class="subview-spacer"></span>
+    </div>
+
+    <div class="subview-body">
+
+      <label class="pf-label" for="pwCurrent">Current password</label>
+      <input type="password" id="pwCurrent" class="pf-input" placeholder="••••••••" autocomplete="off">
+
+      <label class="pf-label" for="pwNew">New password</label>
+      <input type="password" id="pwNew" class="pf-input" placeholder="At least 8 characters" autocomplete="off">
+
+      <!-- strength meter -->
+      <div class="pw-meter"><span id="pwMeterBar" class="pw-meter-bar"></span></div>
+      <p id="pwMeterText" class="pw-meter-text">&nbsp;</p>
+
+      <label class="pf-label" for="pwConfirm">Confirm new password</label>
+      <input type="password" id="pwConfirm" class="pf-input" placeholder="Re-enter new password" autocomplete="off">
+
+      <label class="pw-show">
+        <input type="checkbox" id="pwShow"> Show passwords
+      </label>
+
+      <button id="pwSave" class="pf-save">Update password</button>
+      <p id="pwStatus" class="pf-status"></p>
+
+    </div>
+  </div>
+</div>
+<!-- end of change password -->
+
+
+<!-- twofactor  -->
+<div id="twoFaView" class="subview">
+  <div class="subview-panel">
+
+    <div class="subview-head">
+      <button id="twoFaBack" class="subview-back" aria-label="Back">&lsaquo;</button>
+      <h2>Two-factor authentication</h2>
+      <span class="subview-spacer"></span>
+    </div>
+
+    <div class="subview-body">
+
+      <!-- status banner -->
+      <div id="twoFaBanner" class="kyc-banner kyc-none">
+        <span class="kyc-banner-icon">!</span>
+        <div>
+          <p class="kyc-banner-title" id="twoFaBannerTitle">2FA is off</p>
+          <p class="kyc-banner-sub">Add a second step at login to protect your account.</p>
+        </div>
+      </div>
+
+      <!-- SETUP (shown when enabling) -->
+      <div id="twoFaSetup" class="twofa-setup" hidden>
+        <p class="twofa-step">1. Scan this code with Google Authenticator, Authy, or a similar app.</p>
+        <div class="twofa-qr" id="twoFaQr"><!-- QR drawn here --></div>
+
+        <p class="twofa-step">Can't scan? Enter this key manually:</p>
+        <div class="twofa-secret" id="twoFaSecret">—</div>
+
+        <p class="twofa-step">2. Enter the 6-digit code from the app.</p>
+        <input type="text" id="twoFaCode" class="pf-input twofa-code"
+               inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off">
+
+        <button id="twoFaVerify" class="pf-save">Verify &amp; enable</button>
+      </div>
+
+      <!-- toggle buttons -->
+      <button id="twoFaEnableBtn" class="pf-save">Enable 2FA</button>
+      <button id="twoFaDisableBtn" class="pf-save twofa-danger" hidden>Disable 2FA</button>
+
+      <p id="twoFaStatus" class="pf-status"></p>
+
+    </div>
+  </div>
+</div>
+<!-- end of twofactor -->
+
+
+<!-- active sessions and devices -->
+<div id="sessionsView" class="subview">
+  <div class="subview-panel">
+
+    <div class="subview-head">
+      <button id="sessionsBack" class="subview-back" aria-label="Back">&lsaquo;</button>
+      <h2>Sessions &amp; devices</h2>
+      <span class="subview-spacer"></span>
+    </div>
+
+    <div class="subview-body">
+
+      <p class="sv-intro">These are the devices currently signed in to your account. Log out any you don't recognise.</p>
+
+      <div id="sessionsList" class="sessions-list">
+        <!-- session rows inserted here -->
+      </div>
+
+      <button id="logoutOthers" class="pf-save twofa-danger" hidden>Log out all other devices</button>
+      <p id="sessionsStatus" class="pf-status"></p>
+
+    </div>
+  </div>
+</div>
+<!-- end of active sessions and devices -->
+
+
+
+<!-- anti phishing code -->
+<div id="antiPhishView" class="subview">
+  <div class="subview-panel">
+
+    <div class="subview-head">
+      <button id="apBack" class="subview-back" aria-label="Back">&lsaquo;</button>
+      <h2>Anti-phishing code</h2>
+      <span class="subview-spacer"></span>
+    </div>
+
+    <div class="subview-body">
+
+      <p class="sv-intro">
+        Set a personal code that we'll include in every genuine email we send you.
+        If an email claims to be from us but doesn't show your code, it's a scam.
+      </p>
+
+      <!-- current code -->
+      <div class="cc-current">
+        <span>Current code</span>
+        <span id="apCurrent" class="cc-current-val">Not set</span>
+      </div>
+
+      <label class="pf-label" for="apInput">Your anti-phishing code</label>
+      <input type="text" id="apInput" class="pf-input" maxlength="20"
+             placeholder="e.g. BlueTiger88" autocomplete="off">
+      <p class="ap-hint">4–20 letters and numbers. Don't use your password.</p>
+
+      <button id="apSave" class="pf-save">Save code</button>
+      <p id="apStatus" class="pf-status"></p>
+
+      <div class="ap-preview">
+        <p class="ap-preview-label">Preview</p>
+        <div class="ap-email">
+          <p>Hello, this is a message from Albitt.</p>
+          <p class="ap-email-code">Your anti-phishing code: <strong id="apPreview">—</strong></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- end of anti phising code -->
+
+<!-- linked payment methods -->
+<div id="paymentView" class="subview">
+  <div class="subview-panel">
+
+    <div class="subview-head">
+      <button id="pmBack" class="subview-back" aria-label="Back">&lsaquo;</button>
+      <h2>Payment methods</h2>
+      <span class="subview-spacer"></span>
+    </div>
+
+    <div class="subview-body">
+
+      <p class="sv-intro">Linked accounts you can withdraw to or deposit from.</p>
+
+      <!-- list -->
+      <div id="pmList" class="pm-list"></div>
+
+      <!-- add button -->
+      <button id="pmAddBtn" class="pf-save">+ Add payment method</button>
+
+      <!-- add form (hidden until "Add" is clicked) -->
+      <div id="pmForm" class="pm-form" hidden>
+        <label class="pf-label" for="pmType">Type</label>
+        <select id="pmType" class="pf-input">
+          <option value="bank">Bank account</option>
+          <option value="card">Card</option>
+          <option value="crypto">Crypto wallet</option>
+        </select>
+
+        <label class="pf-label" for="pmLabel">Label</label>
+        <input type="text" id="pmLabel" class="pf-input" placeholder="e.g. My main bank" autocomplete="off">
+
+        <label class="pf-label" for="pmDetail" id="pmDetailLabel">Account number</label>
+        <input type="text" id="pmDetail" class="pf-input" placeholder="Details" autocomplete="off">
+
+        <div class="pm-form-actions">
+          <button id="pmCancel" class="btn-ghost">Cancel</button>
+          <button id="pmSave" class="pf-save pm-save-inline">Save method</button>
+        </div>
+      </div>
+
+      <p id="pmStatus" class="pf-status"></p>
+
+    </div>
+  </div>
+</div>
+<!-- end of linked payment methods -->
+
+<!-- withdrawal limits -->
+<div id="limitsView" class="subview">
+  <div class="subview-panel">
+
+    <div class="subview-head">
+      <button id="wlBack" class="subview-back" aria-label="Back">&lsaquo;</button>
+      <h2>Withdrawal limits</h2>
+      <span class="subview-spacer"></span>
+    </div>
+
+    <div class="subview-body">
+
+      <!-- tier -->
+      <div class="wl-tier">
+        <div>
+          <p class="wl-tier-label">Your level</p>
+          <p class="wl-tier-name" id="wlTierName">Tier 1</p>
+        </div>
+        <span class="wl-tier-badge" id="wlTierBadge">Basic</span>
+      </div>
+
+      <!-- daily -->
+      <div class="wl-block">
+        <div class="wl-row">
+          <span class="wl-name">Daily limit</span>
+          <span class="wl-val"><span id="wlDailyUsed">0</span> / <span id="wlDailyLimit">0</span> USD</span>
+        </div>
+        <div class="wl-bar"><span id="wlDailyBar" class="wl-bar-fill"></span></div>
+        <p class="wl-left"><span id="wlDailyLeft">0</span> USD remaining today</p>
+      </div>
+
+      <!-- monthly -->
+      <div class="wl-block">
+        <div class="wl-row">
+          <span class="wl-name">Monthly limit</span>
+          <span class="wl-val"><span id="wlMonthUsed">0</span> / <span id="wlMonthLimit">0</span> USD</span>
+        </div>
+        <div class="wl-bar"><span id="wlMonthBar" class="wl-bar-fill"></span></div>
+        <p class="wl-left"><span id="wlMonthLeft">0</span> USD remaining this month</p>
+      </div>
+
+      <!-- per transaction -->
+      <div class="cc-current">
+        <span>Max per withdrawal</span>
+        <span id="wlPerTx" class="cc-current-val">—</span>
+      </div>
+
+      <!-- upgrade hint -->
+      <div class="wl-upgrade" id="wlUpgrade">
+        <p>Want higher limits? Complete identity verification to raise them.</p>
+        <button id="wlVerifyBtn" class="pf-save">Verify identity</button>
+      </div>
+
+      <p id="wlStatus" class="pf-status"></p>
+
+    </div>
+  </div>
+</div>
+<!-- end of withdrawal limits -->
+
+<!-- statements -->
+<div id="statementsView" class="subview">
+  <div class="subview-panel">
+
+    <div class="subview-head">
+      <button id="stBack" class="subview-back" aria-label="Back">&lsaquo;</button>
+      <h2>Statements</h2>
+      <span class="subview-spacer"></span>
+    </div>
+
+    <div class="subview-body">
+
+      <!-- period picker -->
+      <label class="pf-label" for="stPeriod">Period</label>
+      <select id="stPeriod" class="pf-input">
+        <option value="30">Last 30 days</option>
+        <option value="90">Last 90 days</option>
+        <option value="thisMonth">This month</option>
+        <option value="lastMonth">Last month</option>
+        <option value="all">All time</option>
+      </select>
+
+      <!-- summary -->
+      <div class="st-summary">
+        <div class="st-card">
+          <p class="st-card-label">Deposits</p>
+          <p class="st-card-val st-in" id="stTotalIn">0.00</p>
+        </div>
+        <div class="st-card">
+          <p class="st-card-label">Withdrawals</p>
+          <p class="st-card-val st-out" id="stTotalOut">0.00</p>
+        </div>
+        <div class="st-card">
+          <p class="st-card-label">Transactions</p>
+          <p class="st-card-val" id="stCount">0</p>
+        </div>
+      </div>
+
+      <!-- list -->
+      <div id="stList" class="st-list"></div>
+
+      <button id="stDownload" class="pf-save">Download CSV</button>
+      <p id="stStatus" class="pf-status"></p>
+
+    </div>
+  </div>
+</div>
+<!-- end of statements -->
+
+
+
+
+
+
 <div class="market_section allSection hide">
     <a id="goback-marketSection" onclick="openAssetsSection();">
         <i class="material-icons">arrow_back</i>
@@ -425,7 +981,7 @@
                         Wallet 
                         <i class="material-icons">chevron_right</i>
                     </a>
-                    <a id="">
+                    <a id="" onclick="openSettings();">
                         Settings 
                         <i class="material-icons">chevron_right</i>
                     </a>
@@ -1933,6 +2489,7 @@
 <script src="wallet.js"></script>
 <script src="convertor.js"></script>
 <script src="market.js"></script>
+<script src="settings.js"></script>
 <!-- 
 <script src="https://cdn.jsdelivr.net/npm/eruda"></script>
 <script>eruda.init();</script> -->
