@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="../../assets/css/loader.css">
     <link rel="stylesheet" href="wallet.css">
     <link rel="stylesheet" href="market.css">
+    <link rel="stylesheet" href="swap.css">
     <link rel="stylesheet" href="settings.css">
 
 
@@ -2209,270 +2210,53 @@
         <div class="dpBXTitle">
             <span>Cryptocurrency Swap</span>
         </div>
-        <div class="dpBX2 swapBX">
-            <div class="transferContainer">
 
-                <div class="swapperCtnr">
-                    <span class="swapBox">
-                        <span class="droppy">
-                            <span class="droppySelected">
-                                <img id="main-coin-img" src="../../assets/img/coins/BTC.png" alt="">
-                                <span class="droppy_coinname" id="swapMain-lbl">Bitcoin BTC</span>
-                            </span>
-                            <i class="material-icons" id="droppy_more">expand_more</i>
-                            <i class="material-icons hide" id="droppy_less">expand_less</i>
-                        </span>
-                    </span>
-                    <span class="swapSymbol">
-                        <i class="material-icons">swap_horiz</i>
-                    </span>
-                    <span class="swapBox">
-                        <span class="droppy">
-                            <span class="droppySelected">
-                                <img id="secondary-coin-img" src="../../assets/img/coins/ETH.png" alt="">
-                                <span class="droppy_coinname" id="swapSecondary-lbl">Ethereum ETH</span>
-                            </span>
-                            <i class="material-icons" id="droppy_more">expand_more</i>
-                            <i class="material-icons hide" id="droppy_less">expand_less</i>
-                        </span>
-                    </span>
-                </div>
-                <div class="swapDropdownStructureBX">
-                            <!-- Dropdown Structure -->
-                            <ul  class="droppy_structure scrollable" id="swap_droppystructure_1">
-                                <li onclick="whichCoin2Swap('btc')">
-                                    <img src="../../assets/img/coins/BTC.png" alt="">
-                                    <span class="droppy_coinname">
-                                        Bitcoin
-                                        <span class="coinnameBold">BTC</span>
-                                    </span>
-                                </li>
-                                <li onclick="whichCoin2Swap('eth')">
-                                    <img src="../../assets/img/coins/ETH.png" alt="">
-                                    <span class="droppy_coinname">
-                                        Ethereum
-                                        <span class="coinnameBold">ETH</span>
-                                    </span>
-                                </li>
-                                <li onclick="whichCoin2Swap('usdt')">
-                                    <img src="../../assets/img/coins/USDT.png" alt="">
-                                    <span class="droppy_coinname">
-                                        Tether
-                                        <span class="coinnameBold">USDT</span>
-                                    </span>
-                                </li>
-                                <li onclick="whichCoin2Swap('usdc');">
-                                    <img src="../../assets/img/coins/USDC.png" alt="">
-                                    <span class="droppy_coinname">
-                                        USD coin
-                                        <span class="coinnameBold">USDC</span>
-                                    </span>
-                                </li>
-                                <li onclick="whichCoin2Swap('trx');">
-                                    <img src="../../assets/img/coins/TRX.png" alt="">
-                                    <span class="droppy_coinname">
-                                        TRON
-                                        <span class="coinnameBold">TRX</span>
-                                    </span>
-                                </li>
-                                <li onclick="whichCoin2Swap('ton')">
-                                    <img src="../../assets/img/coins/TON.png" alt="">
-                                    <span class="droppy_coinname">
-                                        Toncoin
-                                        <span class="coinnameBold">TON</span>
-                                    </span>
-                                </li>
-                                <li onclick="whichCoin2Swap('bnb')">
-                                    <img src="../../assets/img/coins/BNB.png" alt="">
-                                    <span class="droppy_coinname">
-                                        BNB BEP-20
-                                        <span class="coinnameBold">BNB</span>
-                                    </span>
-                                </li>
-                                <li onclick="whichCoin2Swap('xrp')">
-                                    <img src="../../assets/img/coins/XRP.png" alt="">
-                                    <span class="droppy_coinname">
-                                        Ripple
-                                        <span class="coinnameBold">XRP</span>
-                                    </span>
-                                </li>
-                                <li onclick="whichCoin2Swap('sol')">
-                                    <img src="../../assets/img/coins/SOL.png" alt="">
-                                    <span class="droppy_coinname">
-                                        Solana
-                                        <span class="coinnameBold">SOL</span>
-                                    </span>
-                                </li>
-                                <li onclick="whichCoin2Swap('ltc');">
-                                    <img src="../../assets/img/coins/LTC.png" alt="">
-                                    <span class="droppy_coinname">
-                                        Litecoin
-                                        <span class="coinnameBold">LTC</span>
-                                    </span>
-                                </li>
-                                <li onclick="whichCoin2Swap('doge');">
-                                    <img src="../../assets/img/coins/DOGE.png" alt="">
-                                    <span class="droppy_coinname">
-                                        Dogecoin
-                                        <span class="coinnameBold">DOGE</span>
-                                    </span>
-                                </li>
-                                <li onclick="whichCoin2Swap('ada');">
-                                    <img src="../../assets/img/coins/ADA.png" alt="">
-                                    <span class="droppy_coinname">
-                                        Cardano
-                                        <span class="coinnameBold">ADA</span>
-                                    </span>
-                                </li>
-
-                            </ul>
-
-                            <ul  class="droppy_structure scrollable" id="swap_droppystructure_2">
-                                <li onclick="whichCoin2Swap_secondary('btc')">
-                                    <img src="../../assets/img/coins/BTC.png" alt="">
-                                    <span class="droppy_coinname">
-                                        Bitcoin
-                                        <span class="coinnameBold">BTC</span>
-                                    </span>
-                                </li>
-                                <li onclick="whichCoin2Swap_secondary('eth')">
-                                    <img src="../../assets/img/coins/ETH.png" alt="">
-                                    <span class="droppy_coinname">
-                                        Ethereum
-                                        <span class="coinnameBold">ETH</span>
-                                    </span>
-                                </li>
-                                <li onclick="whichCoin2Swap_secondary('usdt')">
-                                    <img src="../../assets/img/coins/USDT.png" alt="">
-                                    <span class="droppy_coinname">
-                                        Tether
-                                        <span class="coinnameBold">USDT</span>
-                                    </span>
-                                </li>
-                                <li onclick="whichCoin2Swap_secondary('usdc')">
-                                    <img src="../../assets/img/coins/USDC.png" alt="">
-                                    <span class="droppy_coinname">
-                                        USD coin
-                                        <span class="coinnameBold">USDC</span>
-                                    </span>
-                                </li>
-                                <li onclick="whichCoin2Swap_secondary('trx')">
-                                    <img src="../../assets/img/coins/TRX.png" alt="">
-                                    <span class="droppy_coinname">
-                                        TRON
-                                        <span class="coinnameBold">TRX</span>
-                                    </span>
-                                </li>
-                                <li onclick="whichCoin2Swap_secondary('ton')">
-                                    <img src="../../assets/img/coins/TON.png" alt="">
-                                    <span class="droppy_coinname">
-                                        Toncoin
-                                        <span class="coinnameBold">TON</span>
-                                    </span>
-                                </li>
-                                <li onclick="whichCoin2Swap_secondary('BNB')">
-                                    <img src="../../assets/img/coins/BNB.png" alt="">
-                                    <span class="droppy_coinname">
-                                        BNB BEP-20
-                                        <span class="coinnameBold">BNB</span>
-                                    </span>
-                                </li>
-                                <li onclick="whichCoin2Swap_secondary('xrp')">
-                                    <img src="../../assets/img/coins/XRP.png" alt="">
-                                    <span class="droppy_coinname">
-                                        Ripple
-                                        <span class="coinnameBold">XRP</span>
-                                    </span>
-                                </li>
-                                <li onclick="whichCoin2Swap_secondary('sol')">
-                                    <img src="../../assets/img/coins/SOL.png" alt="">
-                                    <span class="droppy_coinname">
-                                        Solana
-                                        <span class="coinnameBold">SOL</span>
-                                    </span>
-                                </li>
-                                <li onclick="whichCoin2Swap_secondary('ltc')">
-                                    <img src="../../assets/img/coins/LTC.png" alt="">
-                                    <span class="droppy_coinname">
-                                        Litecoin
-                                        <span class="coinnameBold">LTC</span>
-                                    </span>
-                                </li>
-                                <li onclick="whichCoin2Swap_secondary('doge')">
-                                    <img src="../../assets/img/coins/DOGE.png" alt="">
-                                    <span class="droppy_coinname">
-                                        Dogecoin
-                                        <span class="coinnameBold">DOGE</span>
-                                    </span>
-                                </li>
-                                <li onclick="whichCoin2Swap_secondary('ada')">
-                                    <img src="../../assets/img/coins/ADA.png" alt="">
-                                    <span class="droppy_coinname">
-                                        Cardano
-                                        <span class="coinnameBold">ADA</span>
-                                    </span>
-                                </li>
-
-                            </ul>
-                </div>
-
-                <div class="swapperInputCtnr">
+        <div class="swapperInputCtnr">
                     <div class="swapperAvailableBalanceBX" id="swap_availablebalance_1">
                         <span class="sicABLBL">Available balance: </span>
                         <span class="sicABAmount" id="swap-main-balance">0.00</span>
                     </div>
 
-                    <span class="swapperInputHoldr" id="swap_sendinginput">
-                            <span class="sihLBL">I'm sending</span>
-                            <input type="text" class="no-focus"  value="0.00" id="sending-value"> 
-                    </span>
 
                     <div class="swapperAvailableBalanceBX" id="swap_availablebalance_2">
                         <span class="sicABLBL">Available balance: </span>
                         <span class="sicABAmount" id="swap-secondary-balance">0.00 </span>
                     </div>
-                    <span class="swapperInputHoldr" id="swap_receivinginput">
-                        <span class="sihLBL">I'm receiving</span>
-                        <input type="text" class="no-focus" value="0.00" id="receiving-value"> 
+        </div>
+        <div id="swapBox" class="swap-box">
+        <h2 class="swap-title">Swap</h2>
 
-                        <span class="swapCommission">
-                            <span class="swapLBL">Commission: </span>
-                            <span id="swapcommission_value">0.00</span>
-                        </span>
-                    </span>
-
-                    <div class="swapCurrentRate">
-                        <div class="swapCurrentRateBX">
-                            <span id="loader" class="rateLoader hide"></span>
-                            <span class="swapLBL" id="swapCR_lbl">Current rate:</span>
-                            <span class="swapCurrentRateValue" id="swapcurrentrate_value_1">...</span>
-                            <span>≈</span>
-                            <span class="swapCurrentRateValue" id="swapcurrentrate_value_2">...</span>
-                        </div> 
-                        <div class="swapCurrentRateBX" id="scrbx_rate">
-                            <span class="swapLBL" id="swapRate_lbl">Rate for 24h.</span>
-                            <span class="swapCurrentRateValue" id="swapcurrentrate_value">0%</span>
-                        </div> 
-                        
-                    </div>
-                </div>
-                <div class="currentRate hide">
-                        <span id="cr_lbl">Current rate: </span>
-                        <span id="cr_figure">1 BTC ≈ 22.886457345 ETH</span>
-
-                        <span id="cr_rate_lbl">Rate for 24h</span>
-                        <span id="cr_rate_percentage">-5.54%</span>
-                </div>
-
-                <div class="all_btns swap_btn">
-                        <a id="swapexchange_btn">Exchange</a>
-                </div>
-                
-                
-                
-
-                
+        <!-- YOU SEND -->
+        <div class="swap-panel">
+            <div class="swap-panel-top">
+            <span>You send</span>
+            <span class="swap-usd" id="sendUsd">≈ $0.00</span>
             </div>
+            <div class="swap-row">
+            <input type="text" id="sendAmount" class="swap-input" inputmode="decimal" placeholder="0.00">
+            <select id="fromCoin" class="swap-select"></select>
+            </div>
+        </div>
+
+        <!-- switch arrow -->
+        <div class="swap-switch"><button id="swapSwitch" title="Switch">⇅</button></div>
+
+        <!-- YOU RECEIVE -->
+        <div class="swap-panel">
+            <div class="swap-panel-top">
+            <span>You receive</span>
+            <span class="swap-usd" id="receiveUsd">≈ $0.00</span>
+            </div>
+            <div class="swap-row">
+            <input type="text" id="receiveAmount" class="swap-input" placeholder="0.00" readonly>
+            <select id="toCoin" class="swap-select"></select>
+            </div>
+        </div>
+
+        <!-- rate -->
+        <p class="swap-rate" id="swapRate">—</p>
+
+        <button id="swapBtn" class="swap-btn">Swap</button>
         </div>
 
     </div>
@@ -2489,6 +2273,7 @@
 <script src="wallet.js"></script>
 <script src="convertor.js"></script>
 <script src="market.js"></script>
+<script src="swap.js"></script>
 <script src="settings.js"></script>
 <!-- 
 <script src="https://cdn.jsdelivr.net/npm/eruda"></script>
