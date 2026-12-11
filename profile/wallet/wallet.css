@@ -5,6 +5,7 @@
 .menu_profile_btn{
     padding: 0!important;
     top: 4px!important;
+    right: 4px;
 }
 
 /* 2026 MENU FOR MOBILE*/
@@ -1200,23 +1201,17 @@ font-size: 13px;
 .records_section .type{
     text-transform: uppercase;
 }
-.records_section .pending i{
-    font-size: 9px;
-    position: absolute;
-    left: 6px;
-    top: 20px;
-}
+
 .records_section .pending span{
     font-size: 13px;
-    position: relative;
-    left: 5px;
 }
 .records_section .pending{
-    background-color: #c1c1c1c4;
+    background-color: #ffe71491;
     text-transform: uppercase;
-    padding: 8px 16px;
-    border-radius: 3px;
-    position: relative;
+}
+.records_section .confirmed{
+    background-color: #27ff1491;
+    text-transform: uppercase;
 }
 .no-data{
         width: 22%;

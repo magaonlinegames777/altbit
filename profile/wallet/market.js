@@ -55,11 +55,12 @@ function loadMarkets() {
       var raised = coinAdder("ETH", 10);
       console.log("ETH +10% = $" + raised.toFixed(2));
       ethPercentage = raised.toFixed(2);
-      $('#eth_market .price').text(ethPercentage);
+      $('#eth_market .price').text(formatUsd(Number(ethPercentage)));
       // $('#eth_market .price').text(raised.toFixed(2));
 
       // console.log('Show BTC USD Balances: '+ btcUSDValue + 'v+'+ btcvalue);
-          $('#eth_market .price').text(formatUsd(ethPercentage));
+          // $('#eth_market .price').text(formatUsd(ethPercentage));
+          
           var newLow = ethPercentage - 5;
           $('#eth_market .low').text(formatUsd(newLow));
     });

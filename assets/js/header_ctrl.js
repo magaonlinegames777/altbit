@@ -366,14 +366,19 @@ function openMenu(){
 
 function closeMenu(){
 
-    $('.menu_items').hide();
-    $('.menuItems_img').hide();
+  if ($(window).width() < 1207) {
+      // Your code here
+        $('.menu_items').hide();
+        $('.menuItems_img').hide();
 
-    
-    $('#btn_menuclose').addClass('hide');
-    $('#btn_menu').removeClass('hide');
+        
+        $('#btn_menuclose').addClass('hide');
+        $('#btn_menu').removeClass('hide');
 
-    $('#btn_close').addClass('hide');
+        $('#btn_close').addClass('hide');
+  }
+
+   
 
 }
 

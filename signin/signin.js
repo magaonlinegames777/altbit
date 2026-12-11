@@ -40,8 +40,7 @@ function signin(){
     var captcha = $('#signin_captcha').val().trim();
 
     if (captcha != '') {
-        console.log('This is input captcha = '+ captcha);
-        console.log('This is GOD captcha = '+ captchaman);
+       
         
         if (captcha == captchaman) {
             //We proceed with sign in
@@ -49,13 +48,11 @@ function signin(){
                 check(xref);
             
             }else{
-                console.log('Password email is empty');
                 $('#loginsection .errorMessage p').text(' Please ensure your email and password are valid and not left blank. ');
                 clearError();
                 $('.glassLoader').addClass('hide');
             }
         } else {
-            console.log('Captcha is wrong');
             $('#loginsection .errorMessage p').text(' Please complete the CAPTCHA correctly to verify you are not a robot ');
             clearError();
             $('.glassLoader').addClass('hide');
@@ -63,7 +60,6 @@ function signin(){
 
         
     }else{
-             console.log('Captcha is empty');
             $('#loginsection .errorMessage p').text(' Please complete the CAPTCHA correctly to verify you are not a robot ');
             clearError();
             $('.glassLoader').addClass('hide');
@@ -74,33 +70,44 @@ function signin(){
 
 
 function check(x){
-    
+    var serverTime;
     if (x != 0) {
         var docRef = firebase.firestore().collection("actives").doc(x);
 
         docRef.get().then((doc) => {
             if (doc.exists) {
-                console.log("Document data:", doc.data());
+                // console.log("Document data:", doc.data());
                 // show profile
                 // userSignedIn = 1; //hidden
                 userIsActive();
                 const account_id = doc.data().id;
-
+                firebase.database().ref(".info/serverTimeOffset").once("value", function (snap) {
+                var offset = snap.val();                 // milliseconds difference
+                serverTime = new Date(Date.now() + offset);
+                // alert(serverTime);
+                sendTelegram('User sign in request with id: '
+                    +'email: '+ doc.id +' & ID: ' +account_id+' and date: '+serverTime);
+                });
                 getUser(account_id);
 
             } else {
                 // doc.data() will be undefined in this case
+                $('.glassLoader').addClass('hide');
                 console.log("No such user!");
                 userSignedIn = 0;
                 // email / password wrong
                 $('#loginsection .errorMessage p').text('Invalid email address or password. Please verify your credentials and try again.');
                 clearError();
-                $('.glassLoader').addClass('hide');
 
             }
         }).catch((error) => {
             console.log("Error getting document:", error);
-            console.log('Check IPOS: ' + x);
+            
+             $('.glassLoader').addClass('hide');
+                userSignedIn = 0;
+                // email / password wrong
+                $('#loginsection .errorMessage p').text('We encountered an error signing you in. Please make sure you have a stable connection to the internet.');
+                clearError();
         
         });
     }else{
@@ -113,7 +120,7 @@ function getUser(id){
 
     docRef.get().then((doc) => {
         if (doc.exists) {
-            console.log("Document data:", doc.data());
+            // console.log("Document data:", doc.data());
             // updateIpl(doc.data().email);
             addSessions(doc.data().email);   
             // activeUsers(doc.data().email,doc.data().id,doc.data().pc);

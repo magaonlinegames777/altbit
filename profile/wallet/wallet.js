@@ -1430,9 +1430,11 @@ function GETBALANCES(x){
         }
     }).catch((error) => {
         console.log("Error getting document:", error);
+        // either show pop up saying that couldnt fetch data due to network issues 
     });
 }
 function populateBalances(){
+    userIsActive();
     // btcusd      
     $('.BTC-BALANCE').text(btcUserBalance.toFixed(8));
     var btcUSDValue = btcUserBalance * btcvalue;
@@ -1542,6 +1544,9 @@ function GETHISTORY(){
             GETBALANCES(doc.data().id);
             var d = doc.data();
             var date = d.createdAt ? d.createdAt.toDate().toLocaleString() : "-";
+            
+            // decide the class from the status
+             var statusClass = (d.status || "").toLowerCase();   // "pending" or "completed"
             rows +=
                 "<tr>" +
                 "<td>" + doc.id + "</td>" +
@@ -1550,7 +1555,7 @@ function GETHISTORY(){
                 "<td>" + d.amount + "</td>" +
                 "<td>" + '' + "</td>" +
                 "<td class='type'>"+ d.type + "</td>" +
-                "<td class='pending'><i class='material-icons'>watch_later</i><span>" + d.status + "</span></td>" +
+                "<td class='" + statusClass + "'><span>" + d.status + "</span></td>" +
                 "</tr>";
             
         });
