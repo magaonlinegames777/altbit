@@ -65,11 +65,12 @@ function loadProfile() {
 
       $("#pfFullName").val(d.fullName || "");
       $("#pfUsername").val(d.username || "");
-      $("#pfEmail").val(d.email || "");
+      $("#pfEmail").val(userEmail || "");
       $("#pfPhone").val(d.phone || "");
 
       $("#profileNameLabel").text(d.fullName || d.username || "User");
-      $("#profileEmailLabel").text(d.email || "");
+      // $("#profileEmailLabel").text(d.email || "");
+      $("#profileEmailLabel").text(userEmail || "");
       $("#pfUserId").text(uID);
 
       // "member since" from a createdAt timestamp if you store one

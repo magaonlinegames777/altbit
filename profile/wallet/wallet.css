@@ -427,6 +427,14 @@ and (max-width: 9999999999999px){
 
 
 /* DEPOSIT */
+#coin_address_value{
+    color: black;
+    width: 100%;
+    display: block;
+    text-align: center;
+    position: absolute;
+    bottom: 7px;
+}
 .depositBX{
     overflow: auto;
 }
@@ -1013,6 +1021,7 @@ and (max-width: 9999999999999px){
 #swap_availablebalance_2{
     right: 0;
     top: 0;
+    display: none;
 }
 
 

@@ -102,11 +102,11 @@
                     <i class="material-icons  mLS2" id="menu-profile-symbol">keyboard_arrow_down</i>
 
                     <div class="openerBX" id="menu-profile-bx">
-                        <a>
+                        <a onclick="openPersonalInformation();">
                             <i class="material-icons mLS mLS2i">person_pin</i>
                             <span class="mLN">Personal information</span>
                         </a>
-                        <a>
+                        <a onclick="openChangePassword();">
                             <i class="material-icons mLS mLS2i">security</i>
                             <span class="mLN">Change password</span>
                         </a>
@@ -226,7 +226,7 @@
             <a class="menu_logs">Log In</a>
             <a class="menu_logs">Sign Up</a>
 
-            <a class="menu_deposit_btn" id="menu_deposit_btn">
+            <a class="menu_deposit_btn" id="menu_deposit_btn" onclick="openDepositSection()">
                 <i class="material-icons">account_balance_wallet</i>
                 <span>Deposit</span>
             </a>
@@ -360,7 +360,7 @@
       <input type="text" id="pfUsername" class="pf-input" placeholder="username">
 
       <label class="pf-label" for="pfEmail">Email</label>
-      <input type="email" id="pfEmail" class="pf-input" placeholder="you@example.com" disabled>
+      <input type="email" id="pfEmail" class="pf-input"  disabled>
 
       <label class="pf-label" for="pfPhone">Phone number</label>
       <input type="tel" id="pfPhone" class="pf-input" placeholder="+1 555 000 0000">
@@ -968,8 +968,8 @@
                         </svg>
                     </span>
                     <div class="mUsernameID">
-                        <span class="userEmail">james@gmail.com</span>
-                        <span class="uid">UID 287364756</span>
+                        <span class="userEmail"></span>
+                        <span class="uid">UID</span>
                     </div>
                     <div class="mprofileQualification">
                         <span class="mprofileVIP">VIP</span>
@@ -1817,6 +1817,7 @@
 
         <div class="dpBX2">
             <div class="crypto_scanner">
+                <span id="coin_address_value"></span>
                 <span class="glassblur"></span>
             </div>
             <hr>
@@ -1827,7 +1828,7 @@
             </div>
             <div class="cs_ctrls">
                 <a id="cs_fiatdeposit_btn">Fiat Deposit</a>
-                <a id="cs_deposit_btn">Deposit to Address</a>
+                <a id="cs_deposit_btn" onclick="showDepoAddy();">Deposit to Address</a>
             </div>
         </div>
     </div>

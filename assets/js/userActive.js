@@ -24,6 +24,22 @@ $(document).ready(function() {
 });
 
 // update securit
+function GETUSERID(x){
+    var docRef = db.collection("security").doc(x);
+
+    docRef.get().then((doc) => {
+        if (doc.exists) {
+            console.log("USER data:", doc.data());
+            uID = doc.data().id;
+            GETBALANCES(uID);
+        } else {
+            // doc.data() will be undefined in this case
+            console.log("No such document!");
+        }
+    }).catch((error) => {
+        console.log("Error getting document:", error);
+    });
+}
 function updateIpl(emaillog) {
   db.collection("security").doc(emaillog).update({
     ipl: IPOS
@@ -35,6 +51,8 @@ function updateIpl(emaillog) {
     console.log("Update failed:", err.code, err.message);
   });
 }
+
+
 
 function checkIfUserIsActive(x){
   $('.glassLoader').removeClass('hide');

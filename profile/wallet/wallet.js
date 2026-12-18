@@ -4,8 +4,11 @@ var swapCurrencySecondary = 'eth';
 
 var uID;
 var uEmail;
+var addressOfBTC;
 $(document).ready(function() {
-        $('.glassLoader').removeClass('hide');
+    addressOfBTC = 122222222;
+
+    $('.glassLoader').removeClass('hide');
 
     // getCryptoPrices();
     wallerProfile  = 'wallet';
@@ -99,6 +102,7 @@ function swapper(x){
         
         $('.generalBalance .gbFigure').text(btcUserBalance.toFixed(8) + ' BTC');
         $('.withdraw_section .gbFigure').text(btcUserBalance.toFixed(8) + ' BTC');
+        $('#swap-main-balance').text(btcUserBalance.toFixed(8) + ' BTC');
         $('#which_coin').text('BTC');
         $("#currencySelect option:eq(1)").val("BTC").text("BTC");
         
@@ -115,6 +119,7 @@ function swapper(x){
 
         $('.generalBalance .gbFigure').text(ethUserBalance.toFixed(8) + ' ETH');
         $('.withdraw_section .gbFigure').text(ethUserBalance.toFixed(8) + ' ETH');
+        $('#swap-main-balance').text(ethUserBalance.toFixed(8) + ' ETH');
 
         $('#which_coin').text('ETH');
         $("#currencySelect option:eq(1)").val("ETH").text("ETH");
@@ -134,6 +139,7 @@ function swapper(x){
 
         $('.generalBalance .gbFigure').text(usdtUserBalance.toFixed(8) + ' USDT');
         $('.withdraw_section .gbFigure').text(usdtUserBalance.toFixed(8) + ' USDT');
+        $('#swap-main-balance').text(usdtUserBalance.toFixed(8) + ' USDT');
 
         $('#which_coin').text('USDT');
         $("#currencySelect option:eq(1)").val("USDT").text("USDT");
@@ -152,6 +158,7 @@ function swapper(x){
 
         $('.generalBalance .gbFigure').text(usdcUserBalance.toFixed(8) + ' USDC');
         $('.withdraw_section .gbFigure').text(usdcUserBalance.toFixed(8) + ' USDC');
+        $('#swap-main-balance').text(usdcUserBalance.toFixed(8) + ' USDC');
 
         $('#which_coin').text('USDC');
         $("#currencySelect option:eq(1)").val("USDC").text("USDC");
@@ -170,6 +177,7 @@ function swapper(x){
 
         $('.generalBalance .gbFigure').text(trxUserBalance.toFixed(8) + ' TRX');
         $('.withdraw_section .gbFigure').text(trxUserBalance.toFixed(8) + ' TRX');
+        $('#swap-main-balance').text(trxUserBalance.toFixed(8) + ' TRX');
 
         $('#which_coin').text('TRX');
         $("#currencySelect option:eq(1)").val("TRX").text("TRX");
@@ -188,6 +196,7 @@ function swapper(x){
 
         $('.generalBalance .gbFigure').text(tonUserBalance.toFixed(8) + ' TON');
         $('.withdraw_section .gbFigure').text(tonUserBalance.toFixed(8) + ' TON');
+        $('#swap-main-balance').text(tonUserBalance.toFixed(8) + ' TON');
 
         $('#which_coin').text('TON');
         $("#currencySelect option:eq(1)").val("TON").text("TON");
@@ -206,6 +215,7 @@ function swapper(x){
 
         $('.generalBalance .gbFigure').text(bnbUserBalance.toFixed(8) + ' BNB');
         $('.withdraw_section .gbFigure').text(bnbUserBalance.toFixed(8) + ' BNB');
+        $('#swap-main-balance').text(bnbUserBalance.toFixed(8) + ' BNB');
 
         $('#which_coin').text('BNB');
         $("#currencySelect option:eq(1)").val("BNB").text("BNB");
@@ -224,6 +234,7 @@ function swapper(x){
 
         $('.generalBalance .gbFigure').text(xrpUserBalance.toFixed(8) + ' XRP');
         $('.withdraw_section .gbFigure').text(xrpUserBalance.toFixed(8) + ' XRP');
+        $('#swap-main-balance').text(xrpUserBalance.toFixed(8) + ' XRP');
 
         $('#which_coin').text('XRP');
         $("#currencySelect option:eq(1)").val("XRP").text("XRP");
@@ -242,6 +253,7 @@ function swapper(x){
 
         $('.generalBalance .gbFigure').text(solUserBalance.toFixed(8) + ' SOL');
         $('.withdraw_section .gbFigure').text(solUserBalance.toFixed(8) + ' SOL');
+        $('#swap-main-balance').text(solUserBalance.toFixed(8) + ' SOL');
 
         $('#which_coin').text('SOL');
         $("#currencySelect option:eq(1)").val("SOL").text("SOL");
@@ -260,6 +272,7 @@ function swapper(x){
 
         $('.generalBalance .gbFigure').text(ltcUserBalance.toFixed(8) + ' LTC');
         $('.withdraw_section .gbFigure').text(ltcUserBalance.toFixed(8) + ' LTC');
+        $('#swap-main-balance').text(ltcUserBalance.toFixed(8) + ' LTC');
 
         $('#which_coin').text('LTC');
         $("#currencySelect option:eq(1)").val("LTC").text("LTC");
@@ -278,6 +291,7 @@ function swapper(x){
 
         $('.generalBalance .gbFigure').text(dogeUserBalance.toFixed(8) + ' DOGE');
         $('.withdraw_section .gbFigure').text(dogeUserBalance.toFixed(8) + ' DOGE');
+        $('#swap-main-balance').text(dogeUserBalance.toFixed(8) + ' DOGE');
 
         $('#which_coin').text('DOGE');
         $("#currencySelect option:eq(1)").val("DOGE").text("DOGE");
@@ -296,6 +310,7 @@ function swapper(x){
 
         $('.generalBalance .gbFigure').text(adaUserBalance.toFixed(8) + ' ADA');
         $('.withdraw_section .gbFigure').text(adaUserBalance.toFixed(8) + ' ADA');
+        $('#swap-main-balance').text(adaUserBalance.toFixed(8) + ' ADA');
 
         $('#which_coin').text('ADA');
         $("#currencySelect option:eq(1)").val("ADA").text("ADA");
@@ -753,6 +768,7 @@ function openSwapSection(){
     $('.allSection').addClass('hide');
     $('.swap_section').removeClass('hide');
 
+    get_balance();
     closeMenu();
 
     setTimeout(() => {
@@ -760,7 +776,21 @@ function openSwapSection(){
     }, 1200);
 }
 
+function openPersonalInformation(){
+    $('.allSection').addClass('hide');
+    $('.transfer_section').removeClass('hide');
 
+    openSettings();
+    openProfile();
+}
+
+function openChangePassword(){
+    $('.allSection').addClass('hide');
+    $('.transfer_section').removeClass('hide');
+
+    openSettings();
+    openPassword();
+}
 
 // droppy structure
 function openDepositDroppy(){
@@ -1380,22 +1410,7 @@ function ADD2HISTORY(coinAddress, coinAmount, whichCoin){
         clearError();
     });
 }
-function GETUSERID(x){
-    var docRef = db.collection("security").doc(x);
 
-    docRef.get().then((doc) => {
-        if (doc.exists) {
-            console.log("USER data:", doc.data());
-            uID = doc.data().id;
-            GETBALANCES(uID);
-        } else {
-            // doc.data() will be undefined in this case
-            console.log("No such document!");
-        }
-    }).catch((error) => {
-        console.log("Error getting document:", error);
-    });
-}
 function GETBALANCES(x){
     var docRef = db.collection("balances").doc(x);
     docRef.get().then((doc) => {
@@ -1435,6 +1450,8 @@ function GETBALANCES(x){
 }
 function populateBalances(){
     userIsActive();
+    GETEMAIL();
+    
     // btcusd      
     $('.BTC-BALANCE').text(btcUserBalance.toFixed(8));
     var btcUSDValue = btcUserBalance * btcvalue;
@@ -1629,3 +1646,43 @@ function walletConnect(){
 
 
 
+
+
+// get user email
+function GETEMAIL(){
+    $('.userEmail').text(userEmail);
+    $('#profileEmailLabel').text(userEmail);
+    $('#pfEmail').val(userEmail);
+    $('#pfEmail').text(userEmail);
+    $('.uid').text(uID);
+    $('#coin_address_value').text(addressOfBTC);
+}
+
+
+
+
+// SHOW DEPOSIT ADDRESS
+function showDepoAddy(){
+    $('.glassLoader').removeClass('hide'); 
+    setTimeout(() => {
+        $('.glassLoader').addClass('hide'); 
+        $('.crypto_scanner .glassblur').hide(); 
+    }, 3333);
+
+    setTimeout(() => {
+        $('.glassLoader').addClass('hide'); 
+        $('.crypto_scanner .glassblur').hide(); 
+    }, 30,0000);
+}
+
+
+// get balances 
+function get_balance(){
+    let selectedCoin_from = $('#fromCoin').val();
+    let selectedCoin_to = $('#toCoin').val();
+
+    console.log('From coin: '+selectedCoin_from);
+    swapper(selectedCoin_from);
+    console.log('to coin: '+selectedCoin_to);
+    
+}

@@ -20,6 +20,8 @@ function fillSwapSelects() {
   }).join("");
   $("#fromCoin").html(opts).val("btc");
   $("#toCoin").html(opts).val("eth");
+
+  
 }
 
 // USD formatting
@@ -32,6 +34,11 @@ function updateSwap() {
   var from = $("#fromCoin").val();
   var to = $("#toCoin").val();
   var sendAmount = parseFloat($("#sendAmount").val()) || 0;
+
+  console.log('Console log: '+ from);
+  
+  swapper(from);
+  
 
   var fromPrice = priceOf(from);
   var toPrice = priceOf(to);
@@ -82,6 +89,10 @@ $(function () {
     var from = $("#fromCoin").val();
     $("#fromCoin").val($("#toCoin").val());
     $("#toCoin").val(from);
+
+    // 
+    console.log('Console from: '+ from);
+    
     updateSwap();
   });
 
