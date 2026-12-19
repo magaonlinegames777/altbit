@@ -33,6 +33,12 @@
 
 
 <body>
+
+<div id="notification" class="notification">
+    <span id="notificationMessage">Success!</span>
+</div>
+
+
 <div class="glassLoader">
         <div id="loader_element">
 
@@ -1827,8 +1833,9 @@
                 <p>Wait for the funds to be credited to your account</p>
             </div>
             <div class="cs_ctrls">
-                <a id="cs_fiatdeposit_btn">Fiat Deposit</a>
-                <a id="cs_deposit_btn" onclick="showDepoAddy();">Deposit to Address</a>
+                <a id="cs_fiatdeposit_btn" class="click2copy hide" onclick="click2Copy();">Click to Copy Address</a>
+                <a id="cs_deposit_btn" class="depositADDYBTN hide" onclick="hideBTN();">Deposit to Address</a>
+                <br>
             </div>
         </div>
     </div>

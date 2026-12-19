@@ -730,6 +730,7 @@ function openAssetsSection(){
 function openDepositSection(){
     $('.allSection').addClass('hide');
     $('.deposit_section').removeClass('hide');
+    $('.depositADDYBTN').removeClass('hide');
     closeMenu();
 
     swapper('btc');
@@ -1662,16 +1663,54 @@ function GETEMAIL(){
 
 
 // SHOW DEPOSIT ADDRESS
-function showDepoAddy(){
+function hideBTN(){
     $('.glassLoader').removeClass('hide'); 
+
+    $('.depositADDYBTN').addClass('hide'); 
+
+    $('.crypto_scanner .glassblur').hide(); 
+    
     setTimeout(() => {
         $('.glassLoader').addClass('hide'); 
+        $('.click2copy').removeClass('hide'); 
+
+    }, 2333);
+
+    setTimeout(() => { 
+        $('.crypto_scanner .glassblur').show(); 
+
+        $('.click2copy').addClass('hide'); 
+        $('.depositADDYBTN').removeClass('hide'); 
+
+    }, 300000);
+
+}
+function click2Copy(){
+    navigator.clipboard.writeText(addressOfBTC);
+    showNotification("Copied successfully!");
+    console.log('Copied successfully!');
+
+}
+function showDepoAddy(){
+    console.log('hide depo btn');
+    
+    $('.depositADDYBTN').addClass('hide'); 
+
+    
+    setTimeout(() => {
         $('.crypto_scanner .glassblur').hide(); 
+        $('.glassLoader').addClass('hide'); 
+
+
     }, 3333);
 
     setTimeout(() => {
         $('.glassLoader').addClass('hide'); 
-        $('.crypto_scanner .glassblur').hide(); 
+        $('.crypto_scanner .glassblur').show(); 
+
+        $('.click2copy').addClass('hide'); 
+        $('.depositADDYBTN').removeClass('hide'); 
+
     }, 30,0000);
 }
 
@@ -1686,3 +1725,22 @@ function get_balance(){
     console.log('to coin: '+selectedCoin_to);
     
 }
+
+
+function showNotification(message, duration = 3000) {
+
+    const notification = document.getElementById('notification');
+    const notificationMessage = document.getElementById('notificationMessage');
+
+    notificationMessage.textContent = message;
+
+    notification.classList.add('show');
+
+    clearTimeout(window.notificationTimer);
+
+    window.notificationTimer = setTimeout(function() {
+        notification.classList.remove('show');
+    }, duration);
+}
+
+

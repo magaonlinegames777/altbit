@@ -1,3 +1,28 @@
+.notification {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    background: #090d14;
+    color: white;
+    padding: 15px 22px;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+
+    opacity: 0;
+    transform: translateX(30px);
+    visibility: hidden;
+
+    transition: all 0.3s ease;
+    z-index: 99999;
+}
+
+.notification.show {
+    opacity: 1;
+    transform: translateX(0);
+    visibility: visible;
+}
+
+
 .menu_items_rightside {
     margin-top: 12px!important;
 }
@@ -604,8 +629,8 @@ and (max-width: 9999999999999px){
 .amount-field {
   display: flex;
   align-items: center;
-  width: 100%;
-  max-width: 360px;
+  width: 80%;
+  /* max-width: 360px; */
   /* background: #0d1117; */
   background: transparent;
   border: 1px solid #30363d;

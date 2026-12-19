@@ -58,12 +58,12 @@ function closeProfile() {
 function loadProfile() {
   if (!uID) return;
 
-  db.collection("balances").doc(uID).get()   // or your "users" collection
+  db.collection("PROFILE").doc(uID).get()   // or your "users" collection
     .then(function (doc) {
       if (!doc.exists) return;
       var d = doc.data();
 
-      $("#pfFullName").val(d.fullName || "");
+      $("#pfFullName").val(d.name || "");
       $("#pfUsername").val(d.username || "");
       $("#pfEmail").val(userEmail || "");
       $("#pfPhone").val(d.phone || "");
@@ -84,26 +84,55 @@ function loadProfile() {
 }
 
 // Save edits back to Firestore
+function ADD2PROFILE(name,username,contact){
+  var email = $('#pfEmail').val();
+db.collection("PROFILE").doc(uID).set({
+    name: name,
+    username: username,
+    userEmail: email,
+    phone: contact
+})
+.then(() => {
+    console.log("Profile successfully written!");
+    setProfileStatus("Profile updated", "ok");
+
+})
+.catch((error) => {
+    console.error("Error writing document: ", error);
+    setProfileStatus("Save failed: " + err.message, "err");
+
+});
+}
+function GETPROFILEDATA(){
+var docRef = db.collection("PROFILE").doc(uID);
+
+docRef.get().then((doc) => {
+    if (doc.exists) {
+      var d = doc.data();
+        console.log("Document data:", doc.data());
+        $('.profileNameLabel').text(d.name);
+    } else {
+        // doc.data() will be undefined in this case
+        console.log("No such document!");
+    }
+}).catch((error) => {
+    console.log("Error getting document:", error);
+});
+}
 function saveProfile() {
   if (!uID) return;
 
   var payload = {
     fullName: $("#pfFullName").val().trim(),
     username: $("#pfUsername").val().trim(),
-    phone: $("#pfPhone").val().trim()
+    phone: $("#pfPhone").val().trim(),
+    userEmail: $("#pfEmail").val().trim()
     // email is disabled here; change it through the dedicated email flow
   };
 
   setProfileStatus("Saving...", "");
 
-  db.collection("balances").doc(uID).set(payload, { merge: true })
-    .then(function () {
-      setProfileStatus("Profile updated", "ok");
-      $("#profileNameLabel").text(payload.fullName || payload.username || "User");
-    })
-    .catch(function (err) {
-      setProfileStatus("Save failed: " + err.message, "err");
-    });
+  ADD2PROFILE(payload.fullName, payload.username, payload.phone);
 }
 
 function setProfileStatus(msg, type) {
